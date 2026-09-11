@@ -1,3 +1,4 @@
+import type { Placement } from "@floating-ui/react-dom";
 import type {
   HTMLAttributes,
   ReactNode,
@@ -120,6 +121,12 @@ export type MentionInputProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   ref?: Ref<HTMLTextAreaElement>;
 };
 export interface MentionPopoverProps extends HTMLAttributes<HTMLDivElement> {
+  /** Anchor to this element instead of the caret. A null ref falls back to the caret. */
+  anchorRef?: RefObject<HTMLElement | null>;
+  /** Preferred placement; flips when space is constrained. Defaults to bottom-start. */
+  placement?: Placement;
+  /** Match the reference's width, limited to available space. Defaults to false. */
+  matchAnchorWidth?: boolean;
   /** Defaults to the host's document.body. null renders in place. */
   container?: HTMLElement | null;
   maxHeight?: number;

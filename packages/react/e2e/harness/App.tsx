@@ -6,6 +6,7 @@ import { LexicalDemo } from "../../examples/Lexical.tsx";
 import { MessageForm } from "../../examples/MessageForm.tsx";
 import { ProseMirrorDemo } from "../../examples/ProseMirror.tsx";
 import { Controlled } from "./Controlled.tsx";
+import { Positioning } from "./Positioning.tsx";
 import { imeUsers, type User, users } from "./users.ts";
 
 interface Channel {
@@ -81,6 +82,14 @@ export function App() {
   // (macOS Japanese / Windows Pinyin / Android Gboard) lands on
   // observably-different items per candidate-window selection.
   if (params.get("controlled") === "1") return <Controlled />;
+  if (params.get("positioning") === "1")
+    return (
+      <Positioning
+        inline={params.get("popup") === "inline"}
+        dynamic={params.get("dynamic") === "1"}
+        initialMatchWidth={params.get("width") !== "off"}
+      />
+    );
   if (params.get("editor") === "1")
     return (
       <main>

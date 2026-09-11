@@ -7,12 +7,15 @@ import {
   useFloating,
   type VirtualElement,
 } from "@floating-ui/react-dom";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import type { MentionPopoverProps } from "../types.ts";
 import { useMentionInternal } from "./context.ts";
 
 export function Popover({
+  anchorRef,
+  placement = "bottom-start",
+  matchAnchorWidth = false,
   container,
   maxHeight = 280,
   style,
@@ -21,25 +24,8 @@ export function Popover({
 }: MentionPopoverProps) {
   const ctx = useMentionInternal();
   const editor = ctx.editor;
-  const { refs, floatingStyles, update } = useFloating<VirtualElement>({
-    open: ctx.open,
-    placement: "bottom-start",
-    strategy: "absolute",
-    whileElementsMounted: autoUpdate,
-    middleware: [
-      offset(4),
-      flip(),
-      shift({ padding: 8 }),
-      size({
-        padding: 8,
-        apply({ availableHeight, elements }) {
-          elements.floating.style.maxHeight = `${Math.max(0, Math.min(maxHeight, availableHeight))}px`;
-        },
-      }),
-    ],
-  });
-  useEffect(() => {
-    refs.setReference(
+  const caretReference = useMemo(
+    () =>
       editor
         ? {
             contextElement: editor.element,
@@ -47,8 +33,39 @@ export function Popover({
               editor.getCaretRect() ?? editor.element.getBoundingClientRect(),
           }
         : null,
-    );
-  }, [editor, refs.setReference]);
+    [editor],
+  );
+  const { refs, floatingStyles, update } = useFloating<VirtualElement>({
+    open: ctx.open,
+    placement,
+    strategy: "absolute",
+    whileElementsMounted: autoUpdate,
+    middleware: [
+      offset(4),
+      flip(),
+      shift({ padding: 8 }),
+      size(
+        {
+          padding: 8,
+          apply({ availableHeight, availableWidth, rects, elements }) {
+            elements.floating.style.maxHeight = `${Math.max(0, Math.min(maxHeight, availableHeight))}px`;
+            if (matchAnchorWidth) {
+              elements.floating.style.setProperty(
+                "--mention-anchor-width",
+                `${Math.max(0, Math.min(rects.reference.width, availableWidth))}px`,
+              );
+            }
+          },
+        },
+        [maxHeight, matchAnchorWidth],
+      ),
+    ],
+  });
+  // Read refs after commit, including when the consumer replaces its anchor.
+  useEffect(() => {
+    const reference = anchorRef?.current ?? caretReference;
+    if (refs.reference.current !== reference) refs.setReference(reference);
+  });
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new snapshot can move the caret without changing the query or resizing the host.
   useEffect(() => {
     if (ctx.open) void update();
@@ -60,7 +77,17 @@ export function Popover({
       {...ctx.getPopoverProps()}
       {...(ctx.unstyled ? {} : { "data-mention-popover": "" })}
       ref={refs.setFloating}
-      style={{ ...style, ...floatingStyles }}
+      style={{
+        ...style,
+        ...floatingStyles,
+        ...(matchAnchorWidth
+          ? {
+              width: "var(--mention-anchor-width)",
+              minWidth: 0,
+              boxSizing: "border-box",
+            }
+          : {}),
+      }}
     >
       {children}
     </div>

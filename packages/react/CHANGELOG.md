@@ -1,5 +1,11 @@
 # @danielivanov/mention
 
+## 0.2.1
+
+### Patch Changes
+
+- Support custom suggestion anchors with `Mention.Popover`'s `anchorRef`, `placement`, and `matchAnchorWidth` props. Keep caret positioning as the default and preserve collision handling for composer-wide suggestion panels.
+
 ## 0.2.0
 
 ### Minor Changes

@@ -10,7 +10,7 @@
     },
     "apps/docs": {
       "name": "mention-docs",
-      "version": "0.0.2",
+      "version": "0.0.3",
       "dependencies": {
         "@ai-sdk/react": "4.0.96",
         "@danielivanov/mention": "workspace:*",
@@ -48,7 +48,7 @@
     },
     "packages/react": {
       "name": "@danielivanov/mention",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "dependencies": {
         "@floating-ui/react-dom": "^2.1.0",
       },

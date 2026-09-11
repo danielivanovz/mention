@@ -9,7 +9,7 @@
       "title": "AI composer with document mentions",
       "description": "A shadcn/ui and AI SDK 7 composer with Lexical-owned reference IDs, keyboard selection, streaming messages, and retry. Includes server-side reference resolution; bring your authorized document lookup and model route.",
       "dependencies": [
-        "@danielivanov/mention@^0.2.0",
+        "@danielivanov/mention@^0.2.1",
         "ai@^7.0.93",
         "@ai-sdk/react@^4.0.96",
         "lexical@0.50.0",

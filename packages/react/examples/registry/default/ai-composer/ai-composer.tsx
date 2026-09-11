@@ -51,6 +51,7 @@ export function AiComposer({
 }) {
   const id = useId();
   const editor = useRef<LexicalMentionEditorHandle>(null);
+  const composer = useRef<HTMLDivElement>(null);
   const sending = useRef(false);
   const completed = useRef(false);
   const submittedDraft = useRef("");
@@ -183,7 +184,7 @@ export function AiComposer({
           <label htmlFor={id} className="text-sm font-medium">
             Message with context
           </label>
-          <InputGroup>
+          <InputGroup ref={composer}>
             <LexicalMentionEditor<ContextDocument>
               ref={editor}
               id={id}
@@ -255,7 +256,13 @@ export function AiComposer({
             </div>
           )}
         </form>
-        <Mention.Popover container={null} aria-label="Documents">
+        <Mention.Popover
+          container={null}
+          anchorRef={composer}
+          placement="top-start"
+          matchAnchorWidth
+          aria-label="Documents"
+        >
           <Mention.List<ContextDocument>>
             {(document) => (
               <Mention.Item value={document}>

@@ -32,13 +32,25 @@ Root also accepts `children`, `unstyled`, and `handleRef`. The handle exposes `o
 | Component | Behavior |
 | --- | --- |
 | `Mention.Input` | Native textarea. Accepts standard event handlers, controlled values, refs, styles, and form attributes. |
-| `Mention.Popover` | Caret-positioned listbox, hidden after a failed search. Accepts div props, `maxHeight` (280 by default), and `container`. `container={null}` renders in place. |
+| `Mention.Popover` | Listbox anchored to the caret by default, hidden after a failed search. Accepts div props and the positioning options below. |
 | `Mention.List<T>` | Calls its child function for each result. Optional `trigger` restricts the active channel. |
 | `Mention.Item` | Option with a `value`, children, and normal div props. |
 | `Mention.Loading` | Renders while a request is pending. |
 | `Mention.Empty` | Renders only after a successful query with no results. |
 
 React context cannot infer a List's item type from Root. Supply `Mention.List<Person>` and ensure that its type matches the selected channel. The same responsibility applies to `useMentionContext<Person>()`.
+
+### Popover positioning
+
+| Prop | Behavior |
+| --- | --- |
+| `anchorRef` | Optional `RefObject<HTMLElement \| null>` for an element such as the composer wrapper. An omitted or empty ref keeps caret anchoring. |
+| `placement` | Preferred side and alignment: `top`, `right`, `bottom`, or `left`, optionally suffixed with `-start` or `-end`. Defaults to `bottom-start`; flips when space is constrained. |
+| `matchAnchorWidth` | Match the reference width, capped by available viewport space. Defaults to false. Use with an element anchor for a full-width composer panel. |
+| `maxHeight` | Maximum height in pixels, also limited by available space. Defaults to 280. |
+| `container` | Portal destination. Defaults to the editor document's body; `null` renders in place. This does not select the anchor. |
+
+For a panel above the whole composer, attach a `useRef<HTMLDivElement>(null)` to its wrapper and pass it as `anchorRef`, with `placement="top-start"` and `matchAnchorWidth`. See the [AI composer](/docs/ai-composer#suggestion-positioning) for the executable example. Mention retains collision handling and updates the position on relevant scrolling and resizing.
 
 ## Hooks
 

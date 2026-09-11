@@ -21,7 +21,7 @@ In a React 19 project configured for shadcn/ui:
 npx shadcn@latest add danielivanovz/mention/ai-composer
 ```
 
-The item installs Mention 0.2, AI SDK 7, the matching React hooks, Lexical 0.50, and the required shadcn components. It copies four files into your components directory: the composer, editor host, message types, and server resolver.
+The item installs Mention 0.2.1, AI SDK 7, the matching React hooks, Lexical 0.50, and the required shadcn components. It copies four files into your components directory: the composer, editor host, message types, and server resolver.
 
 Preview the files with `shadcn view danielivanovz/mention/ai-composer` or add `--dry-run` to the install command. Append `#<commit-or-tag>` to the item address to pin a GitHub revision.
 
@@ -63,6 +63,29 @@ const modelMessages = await resolveContextMessages(messages, async (id) => {
 Your application supplies `user` and `readDocumentForUser`. The lookup returns `{ name, content }` or `null`. Filtering suggestions in the browser is not an access check. Resolve authorization again on every request, use server-owned document contents, and treat those contents as untrusted reference material in your model instructions.
 
 This starter handles text conversations and user document references. It rejects client-supplied system messages and unsupported message parts. Add your application's tool and metadata schemas when expanding it into a tool-enabled chat. References from previous turns are re-resolved against current permissions and contents; use versioned IDs and storage if your product requires historical snapshots.
+
+## Suggestion positioning
+
+The document panel anchors to the complete input group, prefers the space above it, and matches its width. This keeps document names and descriptions in a stable panel while the caret moves. If there is insufficient space above, Mention can flip the panel below and constrain it to available space.
+
+The composer uses these `Mention.Popover` props:
+
+```tsx title="Anchor to the composer"
+const composer = useRef<HTMLDivElement>(null);
+
+// Inside Mention.Root:
+<InputGroup ref={composer}>{/* Editor and controls */}</InputGroup>
+<Mention.Popover
+  anchorRef={composer}
+  placement="top-start"
+  matchAnchorWidth
+  aria-label="Documents"
+>
+  {/* Mention.List and Mention.Empty */}
+</Mention.Popover>
+```
+
+Caret anchoring remains the default when `anchorRef` is omitted or empty. `container` controls the portal destination independently. These positioning options do not change the editor's selection, insertion, or keyboard handling.
 
 ## Editing and recovery
 

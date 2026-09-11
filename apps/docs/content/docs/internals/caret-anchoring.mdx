@@ -3,7 +3,7 @@ title: Caret positioning
 description: From a textarea mirror or an editor measurement to the suggestion list's position.
 ---
 
-The popover consumes a viewport-relative caret rectangle from the editor adapter. How that rectangle is measured depends on the host. A textarea needs a temporary layout mirror; a rich editor uses its own measurement API.
+By default, the popover consumes a viewport-relative caret rectangle from the editor adapter. How that rectangle is measured depends on the host. A textarea needs a temporary layout mirror; a rich editor uses its own measurement API.
 
 ## Measuring a textarea
 
@@ -39,7 +39,9 @@ If the adapter returns `null`, the popover falls back to the editor element's bo
 
 ## Place and constrain the list
 
-`Mention.Popover` gives Floating UI a virtual reference whose `contextElement` is the editor. It requests `bottom-start` placement, a 4 px offset, flipping when space is constrained, and shifting with 8 px padding. Its maximum height is limited by available space and the `maxHeight` prop, which defaults to 280 px.
+`Mention.Popover` gives Floating UI a virtual reference whose `contextElement` is the editor. It requests the `placement` prop (`bottom-start` by default), a 4 px offset, flipping when space is constrained, and shifting with 8 px padding. Its maximum height is limited by available space and the `maxHeight` prop, which defaults to 280 px.
+
+Pass `anchorRef` to use an element's rectangle instead of the caret, such as the input-group wrapper in the [AI composer](/docs/ai-composer#suggestion-positioning). An omitted or empty ref keeps the default caret reference. `matchAnchorWidth` matches the reference's width, capped by available viewport space; it defaults to false. This changes only the popup geometry: detection and insertion still use the editor's current snapshot.
 
 Floating UI's `autoUpdate` handles relevant scroll and resize changes while the reference and popup are mounted. Mention also requests an update when the popup opens or its query changes. The default popup portal is the editor document's body; `container={null}` renders it in place, and an element selects a custom portal container.
 

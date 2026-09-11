@@ -33,7 +33,7 @@ This is a factual architectural distinction, not evidence of market superiority,
 ## Operating Context
 
 - The library package is `@danielivanov/mention`, requires React 19, and is licensed MIT according to `../../packages/react/package.json`.
-- Installation commands require Mention `^0.2.0`, matching the documented editor API. Publish that version before deploying its documentation; an older npm release cannot satisfy these examples.
+- Installation commands require Mention `^0.2.1`, matching the documented editor API. Publish that version before deploying its documentation; an older npm release cannot satisfy these examples.
 - This website is an existing Next.js and Fumadocs application in a Bun workspace. The redesign does not require choosing a new application framework.
 - The published entry point provides components, hooks, types, and optional CSS. The repository contains the library source and executable integration examples.
 - Developers may use plain React or a framework with server/client component boundaries. Examples that use state or render callbacks must make the applicable client boundary clear.
@@ -46,6 +46,7 @@ This is a factual architectural distinction, not evidence of market superiority,
 - Multiple triggers can share one host, with separate typed item channels.
 - Queries can opt into horizontal spaces per channel for full-name search. Arrays accept a pure synchronous `filter`; the default remains case-insensitive label substring matching. The landing and Lexical examples opt into accent folding for their sample names.
 - Static and asynchronous items are supported. Async fetchers receive a query and `AbortSignal`; the implementation prevents obsolete results from being selected. A failed search hides the suggestion list and can be retried through the existing explicit open action. The executable async example demonstrates application-owned status text and a Retry search action without changing the query.
+- Popovers anchor to the caret by default. Consumers can select a wrapper with `anchorRef`, choose a preferred `placement`, and enable `matchAnchorWidth`; collision handling remains library-owned. The AI composer uses a full-width panel above its input group, with fallback placement when space is constrained.
 - Keyboard navigation, caret positioning, composition-aware event handling, controlled textarea props, custom option rendering, and optional styles are implemented.
 - `Mention.Root`, `Mention.Input`, `Mention.Popover`, `Mention.List`, `Mention.Item`, and the associated hooks are the current API. Do not reintroduce deleted editable/chip APIs in examples or copy.
 - The quickstart composer, controlled form, asynchronous search, ProseMirror, and Lexical demos import the actual example components. Fumadocs includes those same source files in HTML code blocks and processed Markdown; no separate snippets or export generator are maintained.
