@@ -51,6 +51,7 @@ Run these commands from the repository root as needed:
 | `CROSS_BROWSER=1 bun run test:e2e` | Add Firefox and WebKit for editing, focus, ARIA, and scrolling changes |
 | `bun run size` | Check the built package against the 14 kB gzip budget |
 | `bun run docs:build` | Build the package and production website |
+| `bun run docs:deploy` | Build and publish the website to reactmention.com on Cloudflare (ask first) |
 
 For caret measurement changes, run `bun run test:browser` from `packages/react`; real browser layout is required. Run package-specific test filters and scoped Biome checks from the relevant workspace directory. Avoid repository-wide formatter writes.
 
@@ -62,4 +63,4 @@ Automated accessibility checks do not establish screen-reader or real OS IME com
 
 ## Website addresses
 
-Use relative navigation links and the current browser/request origin for prompts and text exports. Static metadata uses configured deployment origins and omits absolute metadata when unconfigured. Keep this policy in [site.ts](apps/docs/src/lib/site.ts); see the [website README](apps/docs/README.md) for environment variables. Never embed a development hostname or port in product links.
+Use relative navigation links and the current browser origin for prompts. The site is a static export, so text exports and static metadata use the configured site origin (`NEXT_PUBLIC_SITE_URL`); text exports fall back to the request origin only under `next dev`, and metadata omits absolute URLs when unconfigured. Keep this policy in [site.ts](apps/docs/src/lib/site.ts); see the [website README](apps/docs/README.md) for environment variables. Never embed a development hostname or port in product links.

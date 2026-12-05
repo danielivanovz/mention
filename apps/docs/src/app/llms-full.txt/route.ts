@@ -1,10 +1,11 @@
-import { absoluteUrl, requestOrigin } from "@/lib/site";
+import { absoluteUrl, exportOrigin } from "@/lib/site";
 import { getLLMText, source } from "@/lib/source";
 
-export const dynamic = "force-dynamic";
+// Written once at build: the site is a static export.
+export const dynamic = "force-static";
 
 export async function GET(request: Request) {
-  const origin = requestOrigin(request);
+  const origin = exportOrigin(request);
   const scan = source.getPages().map((page) => getLLMText(page, origin));
   const scanned = await Promise.all(scan);
 

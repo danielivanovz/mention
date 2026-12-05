@@ -1,10 +1,4 @@
-const deploymentHost =
-  process.env.VERCEL_ENV === "preview"
-    ? process.env.VERCEL_URL
-    : (process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL);
-const configuredUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (deploymentHost ? `https://${deploymentHost}` : undefined);
+const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 // Static metadata needs a known origin. An unconfigured local build should
 // omit absolute metadata instead of publishing a guessed development address.
@@ -16,7 +10,19 @@ export function absoluteUrl(path: string, origin: string) {
   return new URL(path, origin).toString();
 }
 
-export function requestOrigin(request: Request) {
+/**
+ * The origin that text exports (llms.txt and the Markdown pages) link to.
+ *
+ * The production site is a static export, so these files are written at build
+ * with no visitor request to take a host from; the configured site URL is the
+ * only correct answer there. `next dev` has no configured URL and answers real
+ * requests, so it falls back to the request's own origin.
+ */
+export function exportOrigin(request: Request) {
+  return siteUrl ?? requestOrigin(request);
+}
+
+function requestOrigin(request: Request) {
   // Next may normalize a loopback request URL to localhost. Preserve the public
   // host and protocol, including those supplied by the deployment's proxy.
   const url = new URL(request.url);

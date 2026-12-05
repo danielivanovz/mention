@@ -6,5 +6,5 @@ export const docsContentRoute = "/llms.mdx/docs";
 export const gitConfig = {
   user: "danielivanovz",
   repo: "mention",
-  branch: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.NEXT_PUBLIC_GIT_REF,
+  branch: process.env.NEXT_PUBLIC_GIT_REF,
 };

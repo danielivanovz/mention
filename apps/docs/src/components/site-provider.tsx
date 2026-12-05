@@ -52,7 +52,7 @@ function SearchResult(props: ComponentProps<typeof SearchDialogListItem>) {
 }
 
 function DocumentationSearch(props: SharedProps) {
-  const { search, setSearch, query } = useDocsSearch({ type: "fetch" });
+  const { search, setSearch, query } = useDocsSearch({ type: "static" });
   const returnFocus = useRef<HTMLElement | null>(null);
   return (
     <SearchDialog
