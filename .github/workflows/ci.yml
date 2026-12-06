@@ -29,7 +29,9 @@ jobs:
 
   e2e:
     name: browser behavior · caret geometry · axe
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest became Ubuntu 26.04, where Playwright cannot install Chromium yet.
+    # Move back to ubuntu-latest once `playwright install --with-deps chromium` supports it.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
