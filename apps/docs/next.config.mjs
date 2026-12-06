@@ -14,26 +14,12 @@ const repoRoot = path.resolve(here, "../..");
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
-  async redirects() {
-    return [
-      {
-        source: "/docs/integrations/rich-text",
-        destination: "/docs/rich-text",
-        permanent: true,
-      },
-      { source: "/internals", destination: "/docs/internals", permanent: true },
-      {
-        source: "/internals/caret-anchoring",
-        destination: "/docs/internals/caret-anchoring",
-        permanent: true,
-      },
-      {
-        source: "/internals/aria-contract",
-        destination: "/docs/internals/interaction",
-        permanent: true,
-      },
-    ];
-  },
+  // A static export: every page, search index, Markdown export and social
+  // card is a file in out/, served by Cloudflare's static asset hosting with
+  // no server. Redirects and the `.mdx` Markdown addresses are written to
+  // out/_redirects by src/app/%5Fredirects/route.ts, since an export cannot
+  // use next.config redirects or a proxy.
+  output: "export",
   turbopack: {
     root: repoRoot,
   },

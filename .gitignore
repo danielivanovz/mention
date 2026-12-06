@@ -17,3 +17,4 @@ test-results/
 .stryker-tmp/
 reports/mutation/
 .vercel
+.wrangler

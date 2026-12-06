@@ -1,0 +1,20 @@
+// reactmention.com, served entirely from Cloudflare's static asset hosting.
+// There is no Worker script: `next build` writes every page to out/, and
+// requests for static assets are neither billed nor counted against the
+// Workers Free plan's daily request limit.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "reactmention",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /docs/quickstart is served from out/docs/quickstart.html.
+    "html_handling": "auto-trailing-slash",
+    // Unknown addresses get the exported 404 page with a 404 status.
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "reactmention.com", "custom_domain": true }],
+  // One public address: no workers.dev or Preview URLs serving a copy.
+  "workers_dev": false,
+  "preview_urls": false
+}

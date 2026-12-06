@@ -1,14 +1,22 @@
-import { absoluteUrl, requestOrigin } from "@/lib/site";
-import { getLLMText, source } from "@/lib/source";
+import { absoluteUrl, exportOrigin } from "@/lib/site";
+import { getLLMText, getPageMarkdownUrl, source } from "@/lib/source";
 
-export const dynamic = "force-dynamic";
+// Written once at build: the site is a static export.
+export const dynamic = "force-static";
+
+/** One `content.md` file per docs page; nothing else exists under this route. */
+export function generateStaticParams() {
+  return source
+    .getPages()
+    .map((page) => ({ slug: getPageMarkdownUrl(page).segments }));
+}
 
 export async function GET(
   request: Request,
   { params }: RouteContext<"/llms.mdx/docs/[[...slug]]">,
 ) {
   const { slug } = await params;
-  const origin = requestOrigin(request);
+  const origin = exportOrigin(request);
   // Only the generated content.md leaf is a document, never a folder or alias.
   const page =
     slug?.at(-1) === "content.md"

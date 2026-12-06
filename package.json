@@ -19,7 +19,8 @@
     "changeset:status": "changeset status --verbose",
     "version": "changeset version",
     "release": "bun run build && changeset publish",
-    "docs:build": "bun run build && cd apps/docs && bun run build"
+    "docs:build": "bun run build && cd apps/docs && bun run build",
+    "docs:deploy": "bun run build && cd apps/docs && bun run deploy"
   },
   "license": "MIT",
   "devDependencies": {
